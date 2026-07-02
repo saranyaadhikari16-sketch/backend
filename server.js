@@ -4,22 +4,22 @@ require("dotenv").config();
 
 const connectDB = require("./config/db");
 const studentRoutes = require("./routes/studentRoutes");
-
-const app = express();
-
+const resultRoutes = require("./routes/resultRoutes");
 const authRoutes = require("./routes/authRoutes");
 
-app.use("/api/auth", authRoutes);
+const app = express();
 
 // Connect Database
 connectDB();
 
-// Middleware
+// Middleware (must run before any routes that read req.body)
 app.use(cors());
 app.use(express.json());
 
 // Routes
 app.use("/api/students", studentRoutes);
+app.use("/api/results", resultRoutes);
+app.use("/api/auth", authRoutes);
 
 // Home route
 app.get("/", (req, res) => {
